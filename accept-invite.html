@@ -70,7 +70,7 @@ const msg = document.getElementById('msg');
 
 if (!info) {
   document.getElementById('heading').textContent = 'Link not recognized';
-  document.getElementById('subheading').textContent = "This doesn't look like a valid invite or password-reset link. Ask Carl to send a fresh one.";
+  document.getElementById('subheading').textContent = "This doesn't look like a valid invite or password-reset link. Use “Forgot password?” on the admin login page for a fresh one, or email hello@torqweb.nz.";
   document.getElementById('accept-form').style.display = 'none';
 } else if (info.type === 'recovery') {
   document.getElementById('subheading').textContent = 'Choose a new password for your admin account.';
@@ -98,12 +98,26 @@ document.getElementById('accept-form').addEventListener('submit', async (e) => {
       throw new Error(err.error_description || err.msg || ('Request failed (' + res.status + ')'));
     }
     const data = await res.json();
+    // GoTrue only applies `password` on /verify for invite (signup)
+    // confirmations. For a "forgot password" recovery token it just logs
+    // the user in and silently ignores the password, so the person gets in
+    // once and then can't log back in. Always set the password explicitly
+    // with the fresh access token so both flows really save it.
+    const setRes = await fetch('/.netlify/identity/user', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + data.access_token },
+      body: JSON.stringify({ password: p1 })
+    });
+    if (!setRes.ok) {
+      const err = await setRes.json().catch(() => ({}));
+      throw new Error(err.error_description || err.msg || ('Could not save password (' + setRes.status + ')'));
+    }
     saveSession(data);
     msg.textContent = 'Success — taking you to the admin page…';
     msg.className = 'success';
     setTimeout(() => { location.href = 'admin.html'; }, 900);
   } catch (err) {
-    msg.textContent = 'Error: ' + err.message;
+    msg.textContent = 'Error: ' + err.message + ' — if this keeps happening, use "Forgot password?" on the admin login page for a fresh link, or email hello@torqweb.nz.';
     msg.className = 'error';
   }
 });

@@ -69,6 +69,10 @@
     <button type="submit" class="btn btn-gold">Log in</button>
     <div id="login-msg"></div>
   </form>
+  <p style="margin-top:18px; font-size:0.9rem;">
+    <a href="#" id="forgot-link" style="color:inherit; text-decoration:underline;">Forgot password?</a>
+  </p>
+  <div id="forgot-msg" style="font-family:var(--mono); font-size:13px; color:var(--ink-soft);"></div>
 </div>
 
 <div id="admin-app" class="admin-wrap hidden">
@@ -303,6 +307,25 @@ document.getElementById('login-form').addEventListener('submit', async (e) => {
     msg.textContent = err.message;
     msg.className = 'error';
   }
+});
+
+// "Forgot password?" — asks Netlify Identity to email a recovery link. The
+// link lands on the site root with #recovery_token=, index.html forwards it
+// to accept-invite.html, and that page lets the person set a new password.
+document.getElementById('forgot-link').addEventListener('click', async (e) => {
+  e.preventDefault();
+  const out = document.getElementById('forgot-msg');
+  const email = document.getElementById('login-email').value.trim();
+  if (!email) { out.textContent = 'Type your email address above first, then click "Forgot password?" again.'; return; }
+  out.textContent = 'Sending…';
+  try {
+    await fetch('/.netlify/identity/recover', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email })
+    });
+  } catch (err) { /* same message either way; don't reveal which emails exist */ }
+  out.textContent = 'If that email has an account, a reset link is on its way. Check your spam folder too.';
 });
 
 document.getElementById('logout-btn').addEventListener('click', () => {
