@@ -722,3 +722,8 @@ a.programme-row:hover .title { color: var(--gold-deep); }
 .footer-row a:hover { color: var(--cream); }
 .footer-links { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
 .footer-logo { height: 26px; width: auto; opacity: 0.85; margin-bottom: 18px; }
+
+/* Copyright + TORQ credit line */
+.footer-legal { margin: 18px 0 0; font-size: 0.82rem; color: rgba(244,246,247,0.55); }
+.footer-legal a { color: rgba(244,246,247,0.7); }
+.footer-legal a:hover { color: var(--cream); }

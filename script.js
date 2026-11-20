@@ -1,4 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
+  // Footer copyright year: never hardcoded.
+  var year = document.getElementById('copyright-year');
+  if (year) year.textContent = new Date().getFullYear();
+
   var toggle = document.querySelector('.nav-toggle');
   var links = document.querySelector('.nav-links');
   if (toggle && links) {
