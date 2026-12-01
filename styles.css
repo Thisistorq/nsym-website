@@ -727,3 +727,12 @@ a.programme-row:hover .title { color: var(--gold-deep); }
 .footer-legal { margin: 18px 0 0; font-size: 0.82rem; color: rgba(244,246,247,0.55); }
 .footer-legal a { color: rgba(244,246,247,0.7); }
 .footer-legal a:hover { color: var(--cream); }
+
+/* Page banner images (were inline styles; the CSP blocks those). */
+.page-hero-choirs { background-image: url('images/choirs-banner.jpg'); }
+.page-hero-contact { background-image: url('images/contact-banner.jpg'); }
+.page-hero-orchestras { background-image: url('images/orchestras-banner.jpg'); }
+
+/* Spacing helpers (were inline styles). */
+.mt-12 { margin-top: 12px !important; }
+.mt-14 { margin-top: 14px !important; }

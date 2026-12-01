@@ -1,0 +1,53 @@
+.admin-wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+.admin-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 6px;
+  padding: 24px; margin-bottom: 22px;
+}
+.admin-card h2 { font-family: var(--display); font-size: 1.3rem; margin: 0 0 18px; }
+.field { margin-bottom: 16px; }
+.field label { display: block; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 6px; }
+.field input[type=text], .field select, .field textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px;
+  font-family: var(--body); font-size: 15px; box-sizing: border-box;
+}
+.field textarea { min-height: 110px; resize: vertical; font-family: var(--body); line-height: 1.5; }
+.field .hint { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); margin-top: 5px; text-transform: none; letter-spacing: 0; }
+.status-row { display: flex; gap: 10px; align-items: flex-start; }
+.status-row select { flex: 0 0 130px; }
+.status-row input { flex: 1; }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; }
+.photo-field { text-align: center; }
+.photo-field .thumb {
+  width: 100%; height: 100px; object-fit: cover; border-radius: 4px;
+  border: 1px solid var(--line); margin-bottom: 8px; display: block; background: #eee;
+}
+.photo-field label { display: block; font-family: var(--mono); font-size: 11px; color: var(--ink-soft); margin-bottom: 6px; text-transform: none; letter-spacing: 0; }
+.photo-field input[type=file] { font-size: 12px; width: 100%; }
+.photo-field.changed .thumb { outline: 2px solid var(--gold); }
+#save-bar {
+  position: sticky; bottom: 0; background: var(--cream);
+  border-top: 1px solid var(--line); padding: 16px 0; margin-top: 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+#save-msg { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); }
+#login-gate { max-width: 380px; margin: 100px auto; padding: 0 20px; text-align: left; }
+#login-gate .field { margin-bottom: 16px; }
+#login-gate input {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px;
+  font-family: var(--body); font-size: 15px; box-sizing: border-box;
+}
+#login-msg { font-family: var(--mono); font-size: 13px; margin-top: 12px; }
+#login-msg.error { color: #b3261e; }
+.hidden { display: none; }
+
+/* Moved from inline style attributes (the CSP blocks inline styles). */
+.u1 { font-family:var(--mono) !important; font-size:12px !important; color:var(--ink-soft) !important; }
+.u2 { font-family:var(--display) !important; font-size:1.4rem !important; margin-bottom:20px !important; }
+.u3 { margin-top:18px !important; font-size:0.9rem !important; }
+.u4 { color:inherit !important; text-decoration:underline !important; }
+.u5 { font-family:var(--mono) !important; font-size:13px !important; color:var(--ink-soft) !important; }
+.u6 { display:flex !important; justify-content:space-between !important; align-items:center !important; margin-bottom:24px !important; }
+.u7 { font-family:var(--display) !important; font-size:1.4rem !important; margin:0 !important; }
+.u8 { color:var(--ink) !important; border-color:var(--line) !important; }
+.u9 { color:var(--ink-soft) !important; }
+.u10 { color:var(--ink-soft) !important; font-size:0.9rem !important; margin-top:-10px !important; margin-bottom:20px !important; }
