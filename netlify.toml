@@ -1,6 +1,14 @@
 [build]
   functions = "netlify/functions"
 
+# The free Netlify address forwards to the real domain, so it doesn't serve
+# a duplicate copy of the site (Google flags it). Keep this first.
+[[redirects]]
+  from = "https://roaring-speculoos-4adc0b.netlify.app/*"
+  to = "https://nsym.org.nz/:splat"
+  status = 301
+  force = true
+
 # Security headers for every page, including admin. The CSP allows only this
 # site, Google Fonts, and the embedded Google Forms application form on the
 # Apply page (data: images are for the admin photo previews). No inline
